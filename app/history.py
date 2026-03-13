@@ -35,6 +35,9 @@ class HistoryRepository:
     def remove_messages(self, context: ClientContext):
         self._storage[context] = []
 
+    def has_messages(self, context: ClientContext) -> bool:
+        return context in self._storage and len(self._storage[context]) > 0
+
 
 if __name__ == "__main__":
     history = HistoryRepository()
