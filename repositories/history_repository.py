@@ -1,5 +1,5 @@
-from client_context import ClientContext
-from message import Message
+from domain.client_context import ClientContext
+from domain.message import Message
 
 
 class HistoryRepository:

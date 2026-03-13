@@ -1,5 +1,5 @@
-from message import Message
-from client_config import ClientConfig
+from domain.message import Message
+from domain.client_config import ClientConfig
 
 def build_system_prompt(base_prompt, client_config: ClientConfig) -> Message:
     content = (

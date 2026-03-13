@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Agent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>AI Agent </h1>
+        <p class="subtitle">Web-интерфейс для Core API</p>
+      </div>
+
+      <div class="api-settings card">
+        <label for="apiBase">API base</label>
+        <div class="inline-row">
+          <input id="apiBase" type="text" placeholder="http://localhost:8000" />
+          <button id="saveApi" type="button">Сохранить</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="context-grid">
+      <div class="card context-card">
+        <h2>Контекст</h2>
+
+        <div class="field">
+          <label for="clientId">client_id</label>
+          <input id="clientId" type="text" placeholder="web_default" />
+        </div>
+
+        <div class="field">
+          <label for="userId">user_id</label>
+          <input id="userId" type="text" placeholder="web_user_001" />
+        </div>
+
+        <div class="field">
+          <label for="sessionId">session_id</label>
+          <div class="inline-row">
+            <input id="sessionId" type="text" placeholder="session_001" />
+            <button id="newSession" type="button">Новая</button>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="saveContext" type="button">Сохранить контекст</button>
+          <button id="resetSession" type="button" class="secondary">Reset</button>
+        </div>
+      </div>
+
+      <div class="card status-card">
+        <h2>Текущий runtime</h2>
+
+        <div class="status-item">
+          <span class="status-label">API:</span>
+          <span id="apiLabel" class="status-value">—</span>
+        </div>
+
+        <div class="status-item">
+          <span class="status-label">client_id:</span>
+          <span id="clientLabel" class="status-value">—</span>
+        </div>
+
+        <div class="status-item">
+          <span class="status-label">user_id:</span>
+          <span id="userLabel" class="status-value">—</span>
+        </div>
+
+        <div class="status-item">
+          <span class="status-label">session_id:</span>
+          <span id="sessionLabel" class="status-value">—</span>
+        </div>
+
+        <div class="status-item">
+          <span class="status-label">Модель клиента:</span>
+          <span id="modelLabel" class="status-value">—</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="chat">
+      <div id="messages" class="messages"></div>
+
+      <form id="composer" class="composer">
+        <input
+          id="prompt"
+          type="text"
+          placeholder="Напишите сообщение…"
+          autocomplete="off"
+        />
+        <button id="send" type="submit">Отправить</button>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <small>
+        Интерфейс работает с endpoint’ами:
+        <code>POST /v1/chat</code>,
+        <code>POST /v1/reset</code>,
+        <code>GET /v1/client-model/{client_id}</code>
+      </small>
+    </footer>
+  </div>
+
+  <script src="static/app.js"></script>
+</body>
+</html>

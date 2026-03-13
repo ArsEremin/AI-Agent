@@ -1,9 +1,9 @@
-from client_context import ClientContext
-from config import load_config, AppConfig
-from llm_factory import LLMFactory
-from history import HistoryRepository
-from client_config_repository import ClientConfigRepository
-from chat_orchestrator import ChatOrchestrator
+from domain.client_context import ClientContext
+from core.config import load_config, AppConfig
+from llm.llm_factory import LLMFactory
+from repositories.history_repository import HistoryRepository
+from repositories.client_config_repository import ClientConfigRepository
+from services.chat_orchestrator import ChatOrchestrator
 
 def main() -> None:
     """Точка входа"""

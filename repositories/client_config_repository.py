@@ -1,4 +1,4 @@
-from client_config import ClientConfig
+from domain.client_config import ClientConfig
 
 
 class ClientConfigRepository:
@@ -15,6 +15,12 @@ class ClientConfigRepository:
                 model="qwen/qwen3.5-9b",
                 system_prompt="Научный стиль общения",
                 temperature=0.5
+            ),
+            "telegram_default": ClientConfig(
+                client_id="telegram_default",
+                model="qwen/qwen3.5-9b",
+                system_prompt="Простой стиль общения",
+                temperature=0.4
             )
         }
     

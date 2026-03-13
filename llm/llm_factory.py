@@ -1,6 +1,6 @@
-from config import AppConfig
-from client_config import ClientConfig
-from llm_client import LLMClient
+from core.config import AppConfig
+from domain.client_config import ClientConfig
+from llm.llm_client import LLMClient
 
 class LLMFactory:
     def __init__(self, app_config: AppConfig):

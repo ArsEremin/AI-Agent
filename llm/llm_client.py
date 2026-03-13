@@ -1,6 +1,6 @@
 from openai import OpenAI
 
-from message import Message
+from domain.message import Message
 
 
 class LLMClient:

@@ -1,10 +1,10 @@
-from message import Message
-from config import load_config
-from client_context import ClientContext
-from client_config_repository import ClientConfigRepository
-from llm_factory import LLMFactory
-from history import HistoryRepository
-from prompts import build_system_prompt
+from domain.message import Message
+from core.config import load_config
+from domain.client_context import ClientContext
+from repositories.client_config_repository import ClientConfigRepository
+from llm.llm_factory import LLMFactory
+from repositories.history_repository import HistoryRepository
+from services.prompts import build_system_prompt
 
 class ChatOrchestrator:
     def __init__(
