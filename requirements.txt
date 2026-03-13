@@ -69,3 +69,5 @@ uvicorn==0.41.0
 xxhash==3.6.0
 yarl==1.23.0
 zstandard==0.25.0
+python-telegram-bot>=22.0
+requests>=2.32.0
