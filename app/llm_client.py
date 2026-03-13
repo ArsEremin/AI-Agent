@@ -1,23 +1,30 @@
 from openai import OpenAI
 
-from config import Settings
+from message import Message
 
 
 class LLMClient:
-    def __init__(self, settings: Settings):
-        self.settings = settings
+    def __init__(
+        self,
+        api_key: str,
+        base_url: str,
+        model: str,
+        temperature: float
+    ):
+        self.model = model
+        self.temperature = temperature
 
         self.client = OpenAI(
-            base_url=settings.openrouter_base_url,
-            api_key=settings.openrouter_api_key
+            base_url=base_url,
+            api_key=api_key
         )
 
-    def generate(self, messages: list[dict[str, str]]) -> str:
+    def generate(self, messages: list[Message]) -> str:
         response = self.client.chat.completions.create(
-            model=self.settings.openrouter_model,
-            messages=messages,
+            model=self.model,
+            messages=list(map(lambda message: message.to_openai(), messages)),
             extra_body={"reasoning": {"enabled": True}},
-            temperature=0.2
+            temperature=self.temperature
         )
 
         context = response.choices[0].message.content
