@@ -14,6 +14,7 @@ from repositories.history_repository import HistoryRepository
 from services.chat_orchestrator import ChatOrchestrator
 from api.schemas import ChatRequest, ChatResponse, ResetRequest
 from services.transport_gateway import TransportGateway
+from transports.web.web_adapter import WebAdapter
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 WEB_DIR = BASE_DIR / "transports" / "web"
@@ -34,11 +35,13 @@ async def lifespan(app: FastAPI):
     )
 
     gateway = TransportGateway(orchestrator)
+    web_adapter = WebAdapter(gateway)
 
     app.state.orchestrator = orchestrator
     app.state.history_repo = history_repo
     app.state.client_config_repo = client_config_repo
     app.state.gateway = gateway
+    app.state.web_adapter = web_adapter
 
     yield
 
@@ -63,16 +66,7 @@ def healthz_check():
 
 @app.post("/v1/chat")
 def chat(request: ChatRequest) -> ChatResponse:
-    client_id = request.client_id
-    user_id = request.user_id
-    session_id = request.session_id
-    channel = request.channel
-    text = request.text
-
-    context = ClientContext(client_id, user_id, session_id)
-    answer = app.state.orchestrator.reply(context, text)
-
-    return ChatResponse(answer=answer)
+    return app.state.web_adapter.chat(request)
 
 
 @app.get("/")

@@ -21,6 +21,12 @@ class ClientConfigRepository:
                 model="qwen/qwen3.5-9b",
                 system_prompt="Простой стиль общения",
                 temperature=0.4
+            ),
+            "web_default": ClientConfig(
+                client_id="web_default",
+                model="deepseek/deepseek-v3.2",
+                system_prompt="Литературный стиль общения",
+                temperature=0.8   
             )
         }
     
