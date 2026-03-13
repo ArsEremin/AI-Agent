@@ -11,17 +11,23 @@ def main() -> None:
 
     llm = LLMClient(settings)
     
-    user_input = input("Введите ваш запрос: ").strip()
+    # user_input = input("Введите ваш запрос: ").strip()
 
     system_prompt = build_system_prompt(settings.system_prompt)
+    print(system_prompt)
+    return
 
     messages = [
         {"role": "system", "content": system_prompt},
-        {"role": "user", "content": user_input}
+        # {"role": "user", "content": user_input}
     ]
 
-    answer = llm.generate(messages)
-    print(f"Ответ модели: \n{answer}")
+    while True:
+        user_input = input("Введите ваш запрос: ").strip()
+        messages.append({"role": "user", "content": user_input})
+        answer = llm.generate(messages)
+        messages.append({"role": "assistant", "content": answer})
+        print(f"Ответ модели: \n{answer}")
 
 
     # print(SCENARIOS)
