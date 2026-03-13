@@ -12,7 +12,7 @@ class ClientConfigRepository:
             ),
             "Moscow State University": ClientConfig(
                 client_id="Moscow State University",
-                model_name="qwen/qwen3.5-9b",
+                model="qwen/qwen3.5-9b",
                 system_prompt="Научный стиль общения",
                 temperature=0.5
             )
