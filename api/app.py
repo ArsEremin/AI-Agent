@@ -13,6 +13,7 @@ from repositories.client_config_repository import ClientConfigRepository
 from repositories.history_repository import HistoryRepository
 from services.chat_orchestrator import ChatOrchestrator
 from api.schemas import ChatRequest, ChatResponse, ResetRequest
+from services.transport_gateway import TransportGateway
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 WEB_DIR = BASE_DIR / "transports" / "web"
@@ -32,9 +33,12 @@ async def lifespan(app: FastAPI):
         history_repo=history_repo
     )
 
+    gateway = TransportGateway(orchestrator)
+
     app.state.orchestrator = orchestrator
     app.state.history_repo = history_repo
     app.state.client_config_repo = client_config_repo
+    app.state.gateway = gateway
 
     yield
 
